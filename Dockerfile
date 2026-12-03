@@ -1,7 +1,7 @@
 FROM maven:3-eclipse-temurin-21
 USER root
-RUN apt-get update && apt-get install -y --no-install-recommends qpdf && rm -rf /var/lib/apt/lists/*
+RUN ! command -v qpdf
 WORKDIR /app
 COPY . .
-RUN mvn -B package && javac -cp target/classes -d target/classes Smoke.java
+RUN mvn -B package && javac -cp target/pdf-password-remover-0.1.0.jar -d target/smoke Smoke.java
 CMD ["sh", "test.sh"]

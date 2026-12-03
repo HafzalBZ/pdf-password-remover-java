@@ -1,16 +1,22 @@
 #!/bin/sh
 set -eu
+if command -v qpdf >/dev/null 2>&1; then
+    echo 'A system qpdf executable is present' >&2
+    exit 1
+fi
+engine="$PWD/src/main/resources/pdf-remover-engine/qpdf"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-qpdf --empty --encrypt test-secret owner-secret 256 -- "$work/protected.pdf"
-java -cp target/classes io.github.hafzalbz.Smoke "$work/protected.pdf" test-secret > "$work/unlocked.pdf"
-qpdf --show-encryption "$work/unlocked.pdf" | grep -Fx 'File is not encrypted'
-if java -cp target/classes io.github.hafzalbz.Smoke "$work/protected.pdf" wrong > "$work/wrong.pdf" 2>/dev/null; then
+"$engine" --empty --encrypt test-secret owner-secret 256 -- "$work/protected.pdf"
+classpath=target/pdf-password-remover-0.1.0.jar:target/smoke
+java -cp "$classpath" io.github.hafzalbz.Smoke "$work/protected.pdf" test-secret > "$work/unlocked.pdf"
+"$engine" --show-encryption "$work/unlocked.pdf" | grep -Fx 'File is not encrypted'
+if java -cp "$classpath" io.github.hafzalbz.Smoke "$work/protected.pdf" wrong > "$work/wrong.pdf" 2>/dev/null; then
     echo 'Wrong password unexpectedly succeeded' >&2
     exit 1
 fi
 printf 'invalid PDF' > "$work/invalid.pdf"
-if java -cp target/classes io.github.hafzalbz.Smoke "$work/invalid.pdf" test-secret > "$work/invalid-out.pdf" 2>/dev/null; then
+if java -cp "$classpath" io.github.hafzalbz.Smoke "$work/invalid.pdf" test-secret > "$work/invalid-out.pdf" 2>/dev/null; then
     echo 'Invalid input unexpectedly succeeded' >&2
     exit 1
 fi
