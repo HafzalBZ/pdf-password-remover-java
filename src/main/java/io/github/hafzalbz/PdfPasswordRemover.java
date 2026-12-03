@@ -22,7 +22,10 @@ public final class PdfPasswordRemover {
                 if (process.waitFor() != 0) throw new IOException("Unable to unlock PDF");
                 return output;
             } finally {
-                process.destroyForcibly();
+                if (process.isAlive()) {
+                    process.destroyForcibly();
+                    process.waitFor();
+                }
             }
         }
     }
