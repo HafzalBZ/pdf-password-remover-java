@@ -1,1 +1,66 @@
-<project><modelVersion>4.0.0</modelVersion><groupId>io.github.hafzalbz</groupId><artifactId>pdf-password-remover</artifactId><version>0.1.0</version><properties><maven.compiler.source>17</maven.compiler.source><maven.compiler.target>17</maven.compiler.target></properties></project>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.github.hafzalbz</groupId>
+  <artifactId>pdf-password-remover</artifactId>
+  <version>0.1.0</version>
+  <name>PDF Password Remover for Java</name>
+  <description>Unlock local PDFs with a supplied password and bundled QPDF.</description>
+  <url>https://github.com/HafzalBZ/pdf-password-remover-java</url>
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/license/mit</url>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <id>HafzalBZ</id>
+      <name>HafzalBZ</name>
+      <url>https://github.com/HafzalBZ</url>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/HafzalBZ/pdf-password-remover-java.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/HafzalBZ/pdf-password-remover-java.git</developerConnection>
+    <url>https://github.com/HafzalBZ/pdf-password-remover-java</url>
+  </scm>
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <profiles>
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-source-plugin</artifactId>
+            <version>3.3.1</version>
+            <configuration>
+              <excludeResources>true</excludeResources>
+            </configuration>
+            <executions>
+              <execution>
+                <goals><goal>jar-no-fork</goal></goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.11.2</version>
+            <executions>
+              <execution>
+                <goals><goal>jar</goal></goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>
