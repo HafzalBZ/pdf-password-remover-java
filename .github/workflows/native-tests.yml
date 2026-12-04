@@ -1,0 +1,32 @@
+name: Native bundled QPDF tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - shell: pwsh
+        run: ./test-windows.ps1
+  macos:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - shell: bash
+        run: |
+          test "$(uname -m)" = x86_64
+          mvn -B package
+          javac -cp target/pdf-password-remover-0.1.0.jar -d target/smoke Smoke.java
+          sh test.sh
